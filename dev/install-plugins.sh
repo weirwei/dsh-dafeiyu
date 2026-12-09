@@ -3,9 +3,9 @@
 # 总包会顺带装上 dsh-meme、dsh-notify-me。
 # /plugins 是只读挂载，file: 方式装的是一份拷贝：改完插件代码后重跑本脚本（会重新拷贝并重启）。
 set -eu
-docker exec dsh-agent-dev sh -c '
+docker exec dsh-dafeiyu-dev sh -c '
   corepack enable pnpm >/dev/null 2>&1
   dsh plugin --profile web add meow-smooth@0.8.1 dshmarket@1.85.0 file:/plugins/dafeiyu
 '
-docker restart dsh-agent-dev >/dev/null
+docker restart dsh-dafeiyu-dev >/dev/null
 echo "装好了，等十几秒后打开 http://127.0.0.1:3090"

@@ -6,12 +6,12 @@
 #
 # 不接 hindsight、不配模型，所以发不出消息；界面、输入框、附件预览都能调。
 # 数据放 dev/data（已 gitignore），删掉即重置。
-name: dsh-agent-dev
+name: dsh-dafeiyu-dev
 
 services:
   dsh:
     image: ${DSH_IMAGE:-smanx/deepseek-harness:0.2.2-rc.5}
-    container_name: dsh-agent-dev
+    container_name: dsh-dafeiyu-dev
     ports:
       - "127.0.0.1:3090:3080"
     volumes:
