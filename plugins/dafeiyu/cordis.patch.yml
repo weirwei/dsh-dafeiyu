@@ -1,0 +1,29 @@
+# Profile layer for dsh-dafeiyu. Installing the package appends this file to the profile's
+# bundle list; its dependencies (dsh-meme, dsh-notify-me) are installed with it.
+#
+# A profile patch on one of these ids REPLACES that row's whole config (no merge), so:
+# - mobile-chat: root row, browser only (client/client.js); restyles phones, not desktop.
+# - phone-push: the Bark URL is a secret and is not here. Set it in the profile's own
+#   cordis.patch.yml, repeating defaultTitle (the block replaces this one):
+#     - id: phone-push
+#       config:
+#         barkUrl: https://api.day.app/<your-key>
+#         defaultTitle: 大肥鱼
+#   or export BARK_URL in the dsh process environment and leave this block alone.
+# - notify-me: its gateway target is the Bark URL too, so its whole config lives in the
+#   profile patch; this row only mounts it (disabled until the profile configures it).
+# - dsh-expression (dsh-meme): trusted public host for the sticker library.
+- insert:
+    - id: mobile-chat
+      name: "dsh-dafeiyu"
+    - id: phone-push
+      name: "dsh-dafeiyu/phone-push"
+      config:
+        defaultTitle: 大肥鱼
+    - id: dsh-expression
+      name: dsh-meme
+      config:
+        allowedHosts:
+          - omd.weirwei.cn
+    - id: notify-me
+      name: dsh-notify-me

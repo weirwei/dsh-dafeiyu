@@ -1,0 +1,27 @@
+# 本地调试用的 dsh：只跑 dsh 本体，版本与服务器一致，用于调前端插件。
+#
+#   docker compose -f dev/docker-compose.yml up -d
+#   dev/install-plugins.sh          # 首次：装 meow-smooth 与本仓库插件
+#   打开 http://127.0.0.1:3090
+#
+# 不接 hindsight、不配模型，所以发不出消息；界面、输入框、附件预览都能调。
+# 数据放 dev/data（已 gitignore），删掉即重置。
+name: dsh-agent-dev
+
+services:
+  dsh:
+    image: ${DSH_IMAGE:-smanx/deepseek-harness:0.2.2-rc.5}
+    container_name: dsh-agent-dev
+    ports:
+      - "127.0.0.1:3090:3080"
+    volumes:
+      - ./data/dsh-home:/root/.dsh
+      - ./data/workspace:/workspace
+      # 从服务器拷来的几条真实会话的 cwd，路径要存在，工作区分组才认
+      - ./data/weirwei:/root/weirwei
+      # 插件源码，install-plugins.sh 用 link: 装，改完重启容器即生效
+      - ../plugins:/plugins:ro
+    environment:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+      # 假 key：只为跳过「开始使用」引导，真发消息会报鉴权错误
+      DEEPSEEK_API_KEY: sk-dev-placeholder

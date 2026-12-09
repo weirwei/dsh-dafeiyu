@@ -1,0 +1,46 @@
+{
+  "name": "dsh-dafeiyu",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness bundle for the 大肥鱼 personal assistant on iPhone: WeChat-style mobile chat UI, Bark push_notify tool, stickers (dsh-meme) and turn-end pushes (dsh-notify-me). Desktop layout is untouched.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client/client.js",
+    "./phone-push": "./phone-push/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client",
+    "phone-push",
+    "assets",
+    "cordis.patch.yml"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "dsh-meme": "0.1.86",
+    "dsh-notify-me": "1.28.7"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "mobile",
+    "bark"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}
