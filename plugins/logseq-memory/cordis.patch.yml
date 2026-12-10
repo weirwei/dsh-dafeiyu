@@ -1,0 +1,20 @@
+# Profile layer for dsh-logseq-memory. Memory is off until workspaces are listed; set them in
+# the profile's own cordis.patch.yml (that block replaces this one's whole config):
+#
+#   - id: logseq-memory
+#     config:
+#       workspaces:
+#         /root/weirwei: weirwei-memory     # session cwd (or a parent dir) → Logseq graph
+#       # optional, defaults shown:
+#       timeZone: Asia/Shanghai             # which day's journal a note goes to
+#       recallDays: 7                       # pending notes this recent are recalled
+#       maxInjectChars: 4000                # whole recall block
+#       coreMaxChars: 1000                  # 核心记忆 page
+#       topicMaxChars: 3000                 # one topic page body
+#       retentionDays: 90                   # consolidated notes are deleted after this
+#       consolidation: { cron: '0 23 * * 6', backlog: 50 }   # weekly run; early run at N pending
+#
+# Needs dsh-logseq-sync (it stages the Logseq CLI under ~/.dsh/logseq).
+- insert:
+    - id: logseq-memory
+      name: "dsh-logseq-memory"

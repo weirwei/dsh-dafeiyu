@@ -1,0 +1,34 @@
+{
+  "name": "dsh-logseq-memory",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness plugin: long-term agent memory in Logseq, one graph per workspace, only for the workspaces you list. Uses the Logseq CLI staged by dsh-logseq-sync.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "logseq",
+    "memory"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
