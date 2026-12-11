@@ -17,7 +17,7 @@
 
 ## 以后再做
 - [ ] 长期记忆验收（2026-12-10 已部署 `dsh-logseq-memory` 0.2.0）：`/root/weirwei` → 图谱 `weirwei-memory`（E2EE，已上传并由 dsh-logseq-sync 同步）；定时任务「整理记忆 · weirwei-memory」每周六 23:00。待确认：手机上记笔记、新会话用上记忆、第一次周六整理的质量与 token 消耗。
-- [ ] Hindsight 已卸插件、`hindsight-prod` 已停（数据保留）。`docker-compose.prod.yml` 里 dsh 仍 `depends_on: hindsight`，下次 `compose up` 会把它拉起来：用几周没问题后从 compose 删掉 hindsight 服务、`HINDSIGHT_*` 环境变量和数据目录。
+- [ ] Hindsight 收尾：`../dsh` 已去掉 hindsight 服务（`31890dc`，服务器文件已同步，`DSH_PLUGINS` 已删掉它）。还剩：`hindsight-prod` 容器（已停，下次 `compose up` 会报孤儿容器，加 `--remove-orphans` 会删掉它）、`data/hindsight-data`、`data/hindsight-agent`、`.env.prod` 里不再使用的 `HINDSIGHT_*` 密钥，用几周没问题后清掉。
 - [ ] 服务器装插件偶尔卡在下载 pnpm：部署命令固定加 `-e COREPACK_NPM_REGISTRY=https://registry.npmmirror.com`（这次加了后正常）。
 - [ ] 待定是否卸载 `@winterhuan/oh-story-dsh`。
 - [ ] 小版本升级：hindsight-coding-agents 0.9.1、dshmarket 1.86.0，随下次 `upgrade.sh` 一起刷。
