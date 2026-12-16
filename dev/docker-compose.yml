@@ -10,7 +10,7 @@ name: dsh-dafeiyu-dev
 
 services:
   dsh:
-    image: ${DSH_IMAGE:-smanx/deepseek-harness:0.2.2-rc.5}
+    image: ${DSH_IMAGE:-smanx/deepseek-harness:0.3.0-rc.2}
     container_name: dsh-dafeiyu-dev
     ports:
       - "127.0.0.1:3090:3080"

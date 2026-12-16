@@ -1,6 +1,6 @@
 {
   "name": "dsh-dafeiyu",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DeepSeek Harness bundle for the 大肥鱼 personal assistant on iPhone: WeChat-style mobile chat UI, Bark push_notify tool, stickers (dsh-meme) and turn-end pushes (dsh-notify-me). Desktop layout is untouched.",
   "type": "module",
   "main": "lib/index.js",
@@ -26,7 +26,7 @@
   },
   "dependencies": {
     "dsh-meme": "0.1.86",
-    "dsh-notify-me": "1.28.7"
+    "dsh-notify-me": "1.28.13"
   },
   "keywords": [
     "dsh",

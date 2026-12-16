@@ -5,7 +5,7 @@
 set -eu
 docker exec dsh-dafeiyu-dev sh -c '
   corepack enable pnpm >/dev/null 2>&1
-  dsh plugin --profile web add meow-smooth@0.8.1 dshmarket@1.85.0 file:/plugins/dafeiyu file:/plugins/logseq-memory
+  dsh plugin --profile web add meow-smooth@0.8.1 dshmarket@1.88.3 file:/plugins/dafeiyu file:/plugins/logseq-memory
 '
 docker restart dsh-dafeiyu-dev >/dev/null
 echo "装好了，等十几秒后打开 http://127.0.0.1:3090"

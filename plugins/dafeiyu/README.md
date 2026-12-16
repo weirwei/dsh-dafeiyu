@@ -7,7 +7,7 @@
 | `mobile-chat` | 本包根（`client/client.js`） | 手机端（`max-width: 767px` 且触屏）改成聊天软件样式：气泡、头像、输入栏、😊 表情板（4 列、「+添加」、长按看信息）、全屏会话列表 |
 | `phone-push` | 本包 `./phone-push` | `push_notify` 工具，经 Bark 推到 iPhone；定时提醒由 dsh 自带的 schedule 触发 |
 | `dsh-expression` | 依赖 `dsh-meme` 0.1.86 | 表情包收发；本包设好 `allowedHosts: omd.weirwei.cn` |
-| `notify-me` | 依赖 `dsh-notify-me` 1.28.7 | 回合结束、等待审批时推送；配置全部写在 profile 里（见下） |
+| `notify-me` | 依赖 `dsh-notify-me` 1.28.13 | 回合结束、等待审批时推送；配置全部写在 profile 里（见下） |
 
 人设不在本包里：放在工作区的 `AGENTS.md`（本仓库 `persona/AGENTS.md` → 容器内 `/root/weirwei/AGENTS.md`）。
 
