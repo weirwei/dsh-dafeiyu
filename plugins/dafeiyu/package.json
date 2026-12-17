@@ -1,13 +1,14 @@
 {
   "name": "dsh-dafeiyu",
-  "version": "0.1.1",
-  "description": "DeepSeek Harness bundle for the 大肥鱼 personal assistant on iPhone: WeChat-style mobile chat UI, Bark push_notify tool, stickers (dsh-meme) and turn-end pushes (dsh-notify-me). Desktop layout is untouched.",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness bundle for the 大肥鱼 personal assistant on iPhone: WeChat-style mobile chat UI, Bark push_notify tool, QQ Music liked-songs reader, stickers (dsh-meme) and turn-end pushes (dsh-notify-me). Desktop layout is untouched.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./client/client.js",
     "./phone-push": "./phone-push/index.js",
+    "./qqmusic": "./qqmusic/index.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
@@ -15,6 +16,7 @@
     "lib",
     "client",
     "phone-push",
+    "qqmusic",
     "assets",
     "cordis.patch.yml"
   ],
@@ -25,6 +27,7 @@
     "test": "node --test test/"
   },
   "dependencies": {
+    "@yakult-green-tea/qq-music-api": "3.3.9",
     "dsh-meme": "0.1.86",
     "dsh-notify-me": "1.28.13"
   },

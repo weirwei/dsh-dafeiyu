@@ -12,6 +12,8 @@
 #   or export BARK_URL in the dsh process environment and leave this block alone.
 # - notify-me: its gateway target is the Bark URL too, so its whole config lives in the
 #   profile patch; this row only mounts it (disabled until the profile configures it).
+# - qqmusic: publicUrl only builds the login link the agent hands out (<publicUrl>/qqmusic/login).
+#   The QQ Music session lives in ~/.dsh/qqmusic/ (mode 600), never in a config file.
 # - dsh-expression (dsh-meme): trusted public host for the sticker library.
 - insert:
     - id: mobile-chat
@@ -20,6 +22,10 @@
       name: "dsh-dafeiyu/phone-push"
       config:
         defaultTitle: 大肥鱼
+    - id: qqmusic
+      name: "dsh-dafeiyu/qqmusic"
+      config:
+        publicUrl: https://omd.weirwei.cn
     - id: dsh-expression
       name: dsh-meme
       config:
